@@ -6,7 +6,6 @@
     Layout = null;
 }
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,99 +13,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Busticket</title>
 
-    
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .seat-scroll::-webkit-scrollbar {
+        width: 8px;
+        }
+
+        .seat-scroll::-webkit-scrollbar-thumb {
+        background: rgba(100,100,100,.25);
+        border-radius: 999px;
+        }
+    </style>
 </head>
 
-<body class="bg-gradient-to-br from-slate-100 via-zinc-100 to-slate-200 text-slate-800">
+<body class="bg-gradient-to-br from-slate-100 via-zinc-100 to-slate-200 text-slate-800 overflow-x-hidden">
 
     <!-- HEADER -->
     <header class="absolute top-0 inset-x-0 z-50">
-        <div class="max-w-7xl mx-auto px-10 py-6
-                flex items-center justify-between
-                text-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5 flex items-center justify-between text-black">
 
             <!-- IZQUIERDA -->
-            <div class="flex items-center gap-6">
-
-                <!-- BOTÓN VOLVER -->
+            <div class="flex items-center gap-3 sm:gap-6 min-w-0">
                 @if (Context.Request.Path != "/Home/Index")
                 {
                     <button onclick="history.back()"
-                            class="flex items-center gap-2 text-sm tracking-widest uppercase
-                                   opacity-80 hover:opacity-100 transition group">
+                            class="flex items-center gap-2 text-[11px] sm:text-sm tracking-widest uppercase opacity-80 hover:opacity-100 transition group whitespace-nowrap">
 
-                        <!-- ICONO FLECHA SVG -->
                         <svg xmlns="http://www.w3.org/2000/svg"
-                             class="w-5 h-5 transform group-hover:-translate-x-1 transition duration-300"
+                             class="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:-translate-x-1 transition duration-300"
                              fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M15 19l-7-7 7-7" />
                         </svg>
 
-                        Volver
+                        <span>Volver</span>
                     </button>
                 }
 
-                <!-- LOGO -->
                 <a href="/Home/Index"
-                   class="text-2xl tracking-widest uppercase font-semibold">
+                       class="text-xl sm:text-2xl tracking-widest uppercase font-semibold truncate">
                     Busticket
                 </a>
-
             </div>
 
-            <!-- DERECHA -->
-            <div class="flex gap-10 text-sm tracking-widest uppercase items-center">
+            <!-- DERECHA DESKTOP -->
+            <div class="hidden md:flex gap-6 lg:gap-8 text-sm tracking-widest uppercase items-center">
 
-                <!-- AYUDA -->
                 <a href="/Ayuda"
-                   class="relative
-                      after:content-[''] after:absolute after:left-0 after:-bottom-1
-                      after:w-0 after:h-[1px] after:bg-black
-                      after:transition-all after:duration-300
-                      hover:after:w-full">
+                       class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
                     Ayuda
                 </a>
 
                 @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
-                    <!-- PERFIL -->
                     <a href="/Perfil"
-                       title="Mi cuenta"
-                       class="flex items-center justify-center w-10 h-10
-                              rounded-full border border-black
-                              hover:bg-black hover:text-white transition">
+                           title="Mi cuenta"
+                           class="flex items-center justify-center w-10 h-10 rounded-full border border-black hover:bg-black hover:text-white transition">
                         👤
                     </a>
 
-                    <!-- LOGOUT -->
                     <form asp-controller="Auth"
                           asp-action="Logout"
                           method="post"
                           class="inline">
                         <button type="submit"
-                                class="relative
-                                       after:content-[''] after:absolute after:left-0 after:-bottom-1
-                                       after:w-0 after:h-[1px] after:bg-black
-                                       after:transition-all after:duration-300
-                                       hover:after:w-full">
+                                class="relative whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
                             Cerrar sesión
                         </button>
                     </form>
                 }
                 else
                 {
-                    <!-- LOGIN -->
                     <a href="/Auth/Login"
-                       class="relative
-                              after:content-[''] after:absolute after:left-0 after:-bottom-1
-                              after:w-0 after:h-[1px] after:bg-black
-                              after:transition-all after:duration-300
-                              hover:after:w-full">
+                           class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
                         Iniciar sesión
                     </a>
                 }
@@ -114,11 +97,7 @@
                 @if (User.IsInRole("Admin"))
                 {
                     <a href="/Admin/Index"
-                       class="relative
-                              after:content-[''] after:absolute after:left-0 after:-bottom-1
-                              after:w-0 after:h-[1px] after:bg-black
-                              after:transition-all after:duration-300
-                              hover:after:w-full">
+                           class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
                         Admin
                     </a>
                 }
@@ -126,87 +105,193 @@
                 @if (User.IsInRole("Empresa"))
                 {
                     <a href="/Empresa/Dashboard"
-                       class="relative
-                              after:content-[''] after:absolute after:left-0 after:-bottom-1
-                              after:w-0 after:h-[1px] after:bg-black
-                              after:transition-all after:duration-300
-                              hover:after:w-full">
+                           class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
                         Empresa
                     </a>
                 }
 
-            </div>
-            <div class="relative">
-                <button id="btnCarrito">
-                    <i class="fa fa-shopping-cart text-lg"></i>
-                </button>
+                <!-- CARRITO DESKTOP -->
+                <div class="relative">
+                    <button id="btnCarritoDesktop" class="relative">
+                        <i class="fa fa-shopping-cart text-lg"></i>
+                    </button>
 
-                <div id="dropdownCarrito"
-                     class="hidden absolute right-0 mt-3 w-72 bg-white rounded-2xl p-5 shadow-xl z-50">
+                    <div id="dropdownCarritoDesktop"
+                         class="hidden absolute right-0 mt-3 w-72 bg-white rounded-2xl p-5 shadow-xl z-50">
 
-                    <h3 class="text-xs tracking-widest uppercase text-slate-500 mb-3">
-                        Carrito
-                    </h3>
+                        <h3 class="text-xs tracking-widest uppercase text-slate-500 mb-3">
+                            Carrito
+                        </h3>
 
-                    @{
-                        var carrito = Context.Session
-                        .GetObjectFromJson<List<Busticket.Models.CarritoItem>>("Carrito")
-                        ?? new List<Busticket.Models.CarritoItem>();
-                    }
-
-                    <ul id="listaCarrito" class="space-y-2 text-sm">
-                        @if (!carrito.Any())
-                        {
-                            <li class="text-center text-slate-400 text-xs">
-                                Carrito vacío
-                            </li>
+                        @{
+                            var carrito = Context.Session
+                            .GetObjectFromJson<List<Busticket.Models.CarritoItem>>("Carrito")
+                            ?? new List<Busticket.Models.CarritoItem>();
                         }
-                        else
-                        {
-                            @foreach (var item in carrito)
+
+                        <ul id="listaCarritoDesktop" class="space-y-2 text-sm">
+                            @if (!carrito.Any())
                             {
-                                <li class="flex justify-between border-b pb-1" data-id="@item.AsientoId">
-                                    <span>Asiento @item.Codigo</span>
-                                    <button class="text-red-500 text-xs" onclick="eliminarAsiento(@item.AsientoId)">❌</button>
+                                <li class="text-center text-slate-400 text-xs">
+                                    Carrito vacío
                                 </li>
                             }
-                        }
-                    </ul>
+                            else
+                            {
+                                @foreach (var item in carrito)
+                                {
+                                    <li class="flex justify-between border-b pb-1" data-id="@item.AsientoId">
+                                        <span>Asiento @item.Codigo</span>
+                                        <button class="text-red-500 text-xs" onclick="eliminarAsiento(@item.AsientoId)">❌</button>
+                                    </li>
+                                }
+                            }
+                        </ul>
 
-                    <p class="mt-4 text-right text-sm font-semibold">
-                        Total:
-                        <span id="totalCarrito">
-                            @(carrito.Sum(a => a.Precio).ToString("N0"))
-                        </span> COP
-                    </p>
+                        <p class="mt-4 text-right text-sm font-semibold">
+                            Total:
+                            <span id="totalCarritoDesktop">
+                                @(carrito.Sum(a => a.Precio).ToString("N0"))
+                            </span> COP
+                        </p>
 
-                    <a href="/Pago/Index"
-                       class="block mt-4 text-center bg-slate-900 text-white py-2 rounded-full text-xs">
-                        Finalizar compra
-                    </a>
+                        <a href="/Pago/Index"
+                               class="block mt-4 text-center bg-slate-900 text-white py-2 rounded-full text-xs">
+                            Finalizar compra
+                        </a>
+                    </div>
                 </div>
+            </div>
+
+            <!-- MOBILE -->
+            <div class="md:hidden flex items-center gap-3 z-50">
+
+                <!-- CARRITO MOBILE -->
+                <button id="btnCarritoMobile"
+                        class="bg-white/80 backdrop-blur border border-slate-300 rounded-full w-11 h-11 flex items-center justify-center shadow-sm">
+                    <i class="fa fa-shopping-cart text-base"></i>
+                </button>
+
+                <button id="menuBtn"
+                        class="text-3xl leading-none">
+                    ☰
+                </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-[1400px] mx-auto px-10 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <!-- MENÚ MOBILE -->
+    <div id="mobileMenu"
+         class="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999]
+        hidden flex-col items-center justify-center gap-10 md:hidden">
+
+        <button id="closeMenuBtn"
+                class="absolute top-6 right-6 text-white text-4xl leading-none">
+            ✕
+        </button>
+
+        <a href="/Ayuda"
+               style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+            Ayuda
+        </a>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a href="/Perfil"
+                   style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+                Perfil
+            </a>
+
+            <form asp-controller="Auth" asp-action="Logout" method="post">
+                <button type="submit"
+                        style="color:white !important; background:transparent !important; border:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer;">
+                    Cerrar sesión
+                </button>
+            </form>
+        }
+        else
+        {
+            <a href="/Auth/Login"
+                   style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+                Iniciar sesión
+            </a>
+        }
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a href="/Admin/Index"
+                   style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+                Admin
+            </a>
+        }
+
+        @if (User.IsInRole("Empresa"))
+        {
+            <a href="/Empresa/Dashboard"
+                   style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+                Empresa
+            </a>
+        }
+    </div>
+
+    <!-- CARRITO MOBILE DROPDOWN -->
+    <div id="dropdownCarritoMobile"
+         class="hidden md:hidden fixed top-20 right-4 left-4 bg-white rounded-3xl p-5 shadow-2xl z-[9998]">
+
+        <h3 class="text-xs tracking-widest uppercase text-slate-500 mb-3">
+            Carrito
+        </h3>
+
+        <ul id="listaCarritoMobile" class="space-y-2 text-sm max-h-52 overflow-y-auto">
+            @if (!carrito.Any())
+            {
+                <li class="text-center text-slate-400 text-xs">
+                    Carrito vacío
+                </li>
+            }
+            else
+            {
+                @foreach (var item in carrito)
+                {
+                    <li class="flex justify-between border-b pb-1" data-id="@item.AsientoId">
+                        <span>Asiento @item.Codigo</span>
+                        <button class="text-red-500 text-xs" onclick="eliminarAsiento(@item.AsientoId)">❌</button>
+                    </li>
+                }
+            }
+        </ul>
+
+        <p class="mt-4 text-right text-sm font-semibold">
+            Total:
+            <span id="totalCarritoMobile">
+                @(carrito.Sum(a => a.Precio).ToString("N0"))
+            </span> COP
+        </p>
+
+        <a href="/Pago/Index"
+               class="block mt-4 text-center bg-slate-900 text-white py-3 rounded-full text-sm">
+            Finalizar compra
+        </a>
+    </div>
+
+    <!-- MAIN -->
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
         <!-- MAPA ASIENTOS -->
-        <section class="bg-white/70 backdrop-blur-xl rounded-3xl p-8 shadow-xl">
+        <section class="bg-white/70 backdrop-blur-xl rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl overflow-hidden">
 
-            <h2 class="text-sm tracking-widest uppercase text-slate-500 mb-6">
+            <h2 class="text-sm tracking-widest uppercase text-slate-500 mb-6 text-center sm:text-left">
                 Selección de asiento
             </h2>
 
             <!-- LEYENDA -->
-            <div class="flex flex-wrap gap-6 mb-6 text-sm justify-center">
+            <div class="flex flex-wrap gap-4 sm:gap-6 mb-8 text-xs sm:text-sm justify-center">
                 <span class="flex items-center gap-2">
                     <span class="w-4 h-4 bg-blue-300 rounded"></span> Ventana 🪟
                 </span>
                 <span class="flex items-center gap-2">
                     <span class="w-4 h-4 bg-green-300 rounded"></span> Cerca al pasillo
                 </span>
-        
                 <span class="flex items-center gap-2">
                     <span class="w-4 h-4 bg-yellow-300 rounded"></span> Reservado
                 </span>
@@ -220,173 +305,171 @@
                 int columnas = 5;
             }
 
-            <!-- FILAS SUPERIORES -->
-            @for (int fila = 0; fila < 2; fila++)
-            {
-                <div class="grid grid-cols-5 gap-4 justify-center mb-2">
-                    @for (int col = 0; col < columnas; col++)
+            <div class="overflow-x-auto seat-scroll flex justify-center">
+                <div class="w-fit min-w-[320px] max-w-full mx-auto px-2">
+
+                    <!-- FILAS SUPERIORES -->
+                    @for (int fila = 0; fila < 2; fila++)
                     {
-                        int index = fila + (col * 4);
-                        if (index < asientos.Count)
-                        {
-                            var asiento = asientos[index];
-
-                            string clase = "";
-                            bool disabled = false;
-
-                            // ESTADO
-                            if (!asiento.Disponible)
+                        <div class="grid grid-cols-5 gap-3 sm:gap-4 justify-center mb-3">
+                            @for (int col = 0; col < columnas; col++)
                             {
-                                clase = "bg-red-300 text-red-800 cursor-not-allowed";
-                                disabled = true;
-                            }
-                            else if (asiento.Reservado)
-                            {
-                                clase = "bg-yellow-300 text-yellow-800 cursor-not-allowed";
-                                disabled = true;
-                            }
-                            else
-                            {
-                                clase = "bg-white border border-[#c9a24d] text-[#8a6b2e] hover:bg-[#c9a24d] hover:text-white";
-                            }
-
-                            // POSICIÓN
-                            string posicion = "";
-                            string icono = "";
-                            string etiqueta = "";
-
-                            if (fila == 0)
-                            {
-                                posicion = "Cerca a ventana";
-                                icono = "🪟";
-                                clase += " ring-2 ring-blue-400";
-                            }
-                            else if (fila == 1)
-                            {
-                                posicion = "Cerca al pasillo";
-                                clase += " ring-2 ring-green-400";
-                            }
-
-                        
-
-                            <button class="asiento w-12 h-12 rounded-md font-semibold relative @clase"
-                                    title="@posicion"
-                                    data-id="@asiento.AsientoId"
-                                    data-codigo="@asiento.Numero"
-                                    @(disabled ? "disabled" : "")>
-
-                                @asiento.Numero
-
-                                @if (!string.IsNullOrEmpty(icono))
+                                int index = fila + (col * 4);
+                                if (index < asientos.Count)
                                 {
-                                    <span class="absolute -top-2 -right-2 text-xs">
-                                        @icono
-                                    </span>
-                                }
+                                    var asiento = asientos[index];
 
-                                @if (!string.IsNullOrEmpty(etiqueta))
+                                    string clase = "";
+                                    bool disabled = false;
+
+                                    if (!asiento.Disponible)
+                                    {
+                                        clase = "bg-red-300 text-red-800 cursor-not-allowed";
+                                        disabled = true;
+                                    }
+                                    else if (asiento.Reservado)
+                                    {
+                                        clase = "bg-yellow-300 text-yellow-800 cursor-not-allowed";
+                                        disabled = true;
+                                    }
+                                    else
+                                    {
+                                        clase = "bg-white border border-[#c9a24d] text-[#8a6b2e] hover:bg-[#c9a24d] hover:text-white";
+                                    }
+
+                                    string posicion = "";
+                                    string icono = "";
+                                    string etiqueta = "";
+
+                                    if (fila == 0)
+                                    {
+                                        posicion = "Cerca a ventana";
+                                        icono = "🪟";
+                                        clase += " ring-2 ring-blue-400";
+                                    }
+                                    else if (fila == 1)
+                                    {
+                                        posicion = "Cerca al pasillo";
+                                        clase += " ring-2 ring-green-400";
+                                    }
+
+                                    <button class="asiento w-12 h-12 sm:w-14 sm:h-14 rounded-md font-semibold relative @clase"
+                                            title="@posicion"
+                                            data-id="@asiento.AsientoId"
+                                            data-codigo="@asiento.Numero"
+                                        @(disabled ? "disabled" : "")>
+
+                                        @asiento.Numero
+
+                                        @if (!string.IsNullOrEmpty(icono))
+                                        {
+                                            <span class="absolute -top-2 -right-2 text-xs">
+                                                @icono
+                                            </span>
+                                        }
+
+                                        @if (!string.IsNullOrEmpty(etiqueta))
+                                        {
+                                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-orange-600 font-bold">
+                                                @etiqueta
+                                            </span>
+                                        }
+
+                                    </button>
+                                }
+                            }
+                        </div>
+                    }
+
+                    <!-- PASILLO -->
+                    <div class="text-center my-5 text-[10px] sm:text-xs tracking-widest text-yellow-500 font-semibold">
+                        Entrada─────────────── PASILLO ─────────
+                    </div>
+
+                    <!-- FILAS INFERIORES -->
+                    @for (int fila = 2; fila < 4; fila++)
+                    {
+                        <div class="grid grid-cols-5 gap-3 sm:gap-4 justify-center mb-3">
+                            @for (int col = 0; col < columnas; col++)
+                            {
+                                int index = fila + (col * 4);
+                                if (index < asientos.Count)
                                 {
-                                    <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-orange-600 font-bold">
-                                        @etiqueta
-                                    </span>
-                                }
+                                    var asiento = asientos[index];
 
-                            </button>
-                        }
+                                    string clase = "";
+                                    bool disabled = false;
+
+                                    if (!asiento.Disponible)
+                                    {
+                                        clase = "bg-red-300 text-red-800 cursor-not-allowed";
+                                        disabled = true;
+                                    }
+                                    else if (asiento.Reservado)
+                                    {
+                                        clase = "bg-yellow-300 text-yellow-800 cursor-not-allowed";
+                                        disabled = true;
+                                    }
+                                    else
+                                    {
+                                        clase = "bg-white border border-[#c9a24d] text-[#8a6b2e] hover:bg-[#c9a24d] hover:text-white";
+                                    }
+
+                                    string posicion = "";
+                                    string icono = "";
+                                    string etiqueta = "";
+
+                                    if (fila == 3)
+                                    {
+                                        posicion = "Cerca a ventana";
+                                        icono = "🪟";
+                                        clase += " ring-2 ring-blue-400";
+                                    }
+                                    else if (fila == 2)
+                                    {
+                                        posicion = "Cerca al pasillo";
+                                        clase += " ring-2 ring-green-400";
+                                    }
+
+                                    <button class="asiento w-12 h-12 sm:w-14 sm:h-14 rounded-md font-semibold relative @clase"
+                                            title="@posicion"
+                                            data-id="@asiento.AsientoId"
+                                            data-codigo="@asiento.Numero"
+                                        @(disabled ? "disabled" : "")>
+
+                                        @asiento.Numero
+
+                                        @if (!string.IsNullOrEmpty(icono))
+                                        {
+                                            <span class="absolute -top-2 -right-2 text-xs">
+                                                @icono
+                                            </span>
+                                        }
+
+                                        @if (!string.IsNullOrEmpty(etiqueta))
+                                        {
+                                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-orange-600 font-bold">
+                                                @etiqueta
+                                            </span>
+                                        }
+
+                                    </button>
+                                }
+                            }
+                        </div>
                     }
                 </div>
-            }
-
-            <!-- PASILLO -->
-            <div class="text-center my-4 text-xs tracking-widest text-yellow-500 font-semibold">
-                Entrada─────────────── PASILLO ─────────
             </div>
-
-            <!-- FILAS INFERIORES -->
-            @for (int fila = 2; fila < 4; fila++)
-            {
-                <div class="grid grid-cols-5 gap-4 justify-center mb-2">
-                    @for (int col = 0; col < columnas; col++)
-                    {
-                        int index = fila + (col * 4);
-                        if (index < asientos.Count)
-                        {
-                            var asiento = asientos[index];
-
-                            string clase = "";
-                            bool disabled = false;
-
-                            if (!asiento.Disponible)
-                            {
-                                clase = "bg-red-300 text-red-800 cursor-not-allowed";
-                                disabled = true;
-                            }
-                            else if (asiento.Reservado)
-                            {
-                                clase = "bg-yellow-300 text-yellow-800 cursor-not-allowed";
-                                disabled = true;
-                            }
-                            else
-                            {
-                                clase = "bg-white border border-[#c9a24d] text-[#8a6b2e] hover:bg-[#c9a24d] hover:text-white";
-                            }
-
-                            string posicion = "";
-                            string icono = "";
-                            string etiqueta = "";
-
-                            if (fila == 3)
-                            {
-                                posicion = "Cerca a ventana";
-                                icono = "🪟";
-                                clase += " ring-2 ring-blue-400";
-                            }
-                            else if (fila == 2)
-                            {
-                                posicion = "Cerca al pasillo";
-                                clase += " ring-2 ring-green-400";
-                            }
-
-                         
-
-                            <button class="asiento w-12 h-12 rounded-md font-semibold relative @clase"
-                                    title="@posicion"
-                                    data-id="@asiento.AsientoId"
-                                    data-codigo="@asiento.Numero"
-                                    @(disabled ? "disabled" : "")>
-
-                                @asiento.Numero
-
-                                @if (!string.IsNullOrEmpty(icono))
-                                {
-                                    <span class="absolute -top-2 -right-2 text-xs">
-                                        @icono
-                                    </span>
-                                }
-
-                                @if (!string.IsNullOrEmpty(etiqueta))
-                                {
-                                    <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-orange-600 font-bold">
-                                        @etiqueta
-                                    </span>
-                                }
-
-                            </button>
-                        }
-                    }
-                </div>
-            }
-
         </section>
 
         <!-- RESUMEN -->
-        <section class="bg-white/70 backdrop-blur-xl rounded-3xl p-8 shadow-xl text-center">
+        <section class="bg-white/70 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-xl text-center self-start">
 
             <img src="https://res.cloudinary.com/dbt58u6ag/image/upload/v1773173941/bus_nctjlv.webp"
-                 class="w-40 mx-auto mb-4 opacity-80"
+                 class="w-32 sm:w-40 mx-auto mb-4 opacity-80"
                  alt="Bus">
 
-            <p class="text-lg font-semibold">
+            <p class="text-lg sm:text-xl font-semibold">
                 Total: <span id="total">0</span> COP
             </p>
 
@@ -398,7 +481,6 @@
                     class="mt-6 w-full bg-slate-900 text-white py-3 rounded-full hover:bg-slate-700 transition">
                 Agregar al carrito
             </button>
-
         </section>
 
     </main>
@@ -406,138 +488,139 @@
     <script>
         (() => {
 
-            let asientosSeleccionados = [];
-            const precio = parseInt("@Model.Ruta.Precio");
-            const formato = new Intl.NumberFormat("es-CO");
+        let asientosSeleccionados = [];
+        const precio = parseInt("@Model.Ruta.Precio");
+        const formato = new Intl.NumberFormat("es-CO");
 
-            function actualizarTotal() {
-                document.getElementById("total").textContent =
-                    formato.format(asientosSeleccionados.length * precio);
-            }
+        function actualizarTotal() {
+        document.getElementById("total").textContent =
+        formato.format(asientosSeleccionados.length * precio);
+        }
 
-                    document.querySelectorAll(".asiento").forEach(btn => {
-            btn.addEventListener("click", async () => {
-                if (btn.disabled) return;
+        document.querySelectorAll(".asiento").forEach(btn => {
+        btn.addEventListener("click", async () => {
+        if (btn.disabled) return;
 
-                const asientoId = parseInt(btn.dataset.id);
-                const codigo = btn.dataset.codigo;
+        const asientoId = parseInt(btn.dataset.id);
+        const codigo = btn.dataset.codigo;
 
-                const index = asientosSeleccionados.findIndex(a => a.AsientoId === asientoId);
+        const index = asientosSeleccionados.findIndex(a => a.AsientoId === asientoId);
 
-                if (index >= 0) {
-                    // Si ya está seleccionado, quitarlo (deseleccionar)
-                    asientosSeleccionados.splice(index, 1);
-                    btn.classList.remove("bg-slate-900", "text-white");
-                    btn.classList.add("bg-white", "border", "border-[#c9a24d]", "text-[#8a6b2e]");
-                    actualizarTotal();
-                    return;
-                }
+        if (index >= 0) {
+        asientosSeleccionados.splice(index, 1);
+        btn.classList.remove("bg-slate-900", "text-white");
+        btn.classList.add("bg-white", "border", "border-[#c9a24d]", "text-[#8a6b2e]");
+        actualizarTotal();
+        return;
+        }
 
-                // Si no está seleccionado, reservarlo (como antes)
-                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
 
-                const res = await fetch("/Asientos/Reservar", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "RequestVerificationToken": token
-                    },
-                    body: JSON.stringify(asientoId)
-                });
+        const res = await fetch("/Asientos/Reservar", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json",
+        "RequestVerificationToken": token
+        },
+        body: JSON.stringify(asientoId)
+        });
 
-                if (!res.ok) {
-                    Swal.fire("Ocupado", "Asiento no disponible", "warning");
-                    btn.disabled = true;
-                    btn.classList.add("bg-yellow-300");
-                    return;
-                }
+        if (!res.ok) {
+        Swal.fire("Ocupado", "Asiento no disponible", "warning");
+        btn.disabled = true;
+        btn.classList.add("bg-yellow-300");
+        return;
+        }
 
-                asientosSeleccionados.push({
-                    AsientoId: asientoId,
-                    Codigo: codigo,
-                    Precio: precio,
-                    RutaId: @Model.Ruta.RutaId
-                });
+        asientosSeleccionados.push({
+        AsientoId: asientoId,
+        Codigo: codigo,
+        Precio: precio,
+        RutaId: @Model.Ruta.RutaId
+        });
 
-                btn.classList.remove("bg-white", "border", "border-[#c9a24d]", "text-[#8a6b2e]");
-                btn.classList.add("bg-slate-900", "text-white");
+        btn.classList.remove("bg-white", "border", "border-[#c9a24d]", "text-[#8a6b2e]");
+        btn.classList.add("bg-slate-900", "text-white");
 
-                actualizarTotal();
-            });
+        actualizarTotal();
+        });
         });
 
         document.getElementById("agregarCarrito").addEventListener("click", async () => {
 
-            if (asientosSeleccionados.length === 0) {
-                Swal.fire("Atención", "Selecciona al menos un asiento", "warning");
-                return;
-            }
+        if (asientosSeleccionados.length === 0) {
+        Swal.fire("Atención", "Selecciona al menos un asiento", "warning");
+        return;
+        }
 
-            const token = document.querySelector(
-                'input[name="__RequestVerificationToken"]'
-            ).value;
+        const token = document.querySelector(
+        'input[name="__RequestVerificationToken"]'
+        ).value;
 
-            const res = await fetch("/Carrito/Agregar", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "RequestVerificationToken": token
-                },
-                body: JSON.stringify({
-                    RutaId: @Model.Ruta.RutaId,
-                    Asientos: asientosSeleccionados
-                })
-            });
+        const res = await fetch("/Carrito/Agregar", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json",
+        "RequestVerificationToken": token
+        },
+        body: JSON.stringify({
+        RutaId: @Model.Ruta.RutaId,
+        Asientos: asientosSeleccionados
+        })
+        });
 
-            if (!res.ok) {
-                Swal.fire("Error", "No se pudo agregar al carrito", "error");
-                return;
-            }
+        if (!res.ok) {
+        Swal.fire("Error", "No se pudo agregar al carrito", "error");
+        return;
+        }
 
-            const data = await res.json();
+        const data = await res.json();
 
-            // 🔥 TOAST PRO
-            Swal.fire({
-                toast: true,
-                position: "top-end",
-                icon: "success",
-                title: "Asientos agregados 🛒",
-                showConfirmButton: false,
-                timer: 2000
-            });
+        Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Asientos agregados 🛒",
+        showConfirmButton: false,
+        timer: 2000
+        });
 
-            // 🔥 ACTUALIZAR LISTA CARRITO
-            const lista = document.getElementById("listaCarrito");
+        // Actualizar ambas listas
+        ["Desktop", "Mobile"].forEach(tipo => {
+        const lista = document.getElementById(`listaCarrito${tipo}`);
+        if (!lista) return;
 
-            if (lista.innerText.includes("Carrito vacío")) {
-                lista.innerHTML = "";
-            }
+        if (lista.innerText.includes("Carrito vacío")) {
+        lista.innerHTML = "";
+        }
 
-            asientosSeleccionados.forEach(a => {
-                const li = document.createElement("li");
-                li.className = "flex justify-between border-b pb-1";
-                li.setAttribute("data-id", a.AsientoId);
+        asientosSeleccionados.forEach(a => {
+        const yaExiste = lista.querySelector(`li[data-id='${a.AsientoId}']`);
+        if (yaExiste) return;
 
-                li.innerHTML = `
-                    <span>Asiento ${a.Codigo}</span>
-                    <button class="text-red-500 text-xs" onclick="eliminarAsiento(${a.AsientoId})">❌</button>
-                `;
+        const li = document.createElement("li");
+        li.className = "flex justify-between border-b pb-1";
+        li.setAttribute("data-id", a.AsientoId);
 
-                lista.appendChild(li);
-            });
+        li.innerHTML = `
+        <span>Asiento ${a.Codigo}</span>
+        <button class="text-red-500 text-xs" onclick="eliminarAsiento(${a.AsientoId})">❌</button>
+        `;
 
-            // 🔥 ACTUALIZAR TOTAL
-            document.getElementById("totalCarrito").textContent =
-                data.total.toLocaleString();
+        lista.appendChild(li);
+        });
+        });
 
-            // 🔥 LIMPIAR SELECCIÓN VISUAL
-            asientosSeleccionados = [];
-            document.getElementById("total").textContent = "0";
+        document.getElementById("totalCarritoDesktop").textContent = data.total.toLocaleString();
+        document.getElementById("totalCarritoMobile").textContent = data.total.toLocaleString();
 
-            document.querySelectorAll(".asiento.bg-slate-900").forEach(btn => {
-                btn.classList.remove("bg-slate-900", "text-white");
-                btn.classList.add("bg-white", "border", "border-[#c9a24d]", "text-[#8a6b2e]");
-            });
+        asientosSeleccionados = [];
+        document.getElementById("total").textContent = "0";
+
+        document.querySelectorAll(".asiento.bg-slate-900").forEach(btn => {
+        btn.classList.remove("bg-slate-900", "text-white");
+        btn.classList.add("bg-white", "border", "border-[#c9a24d]", "text-[#8a6b2e]");
+        });
 
         });
 
@@ -545,40 +628,87 @@
     </script>
 
     <script>
-        const btnCarrito = document.getElementById("btnCarrito");
-        const dropdown = document.getElementById("dropdownCarrito");
+        document.addEventListener("DOMContentLoaded", function () {
+        const menuBtn = document.getElementById("menuBtn");
+        const closeMenuBtn = document.getElementById("closeMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
 
-        btnCarrito.onclick = e => {
-            e.stopPropagation();
-            dropdown.classList.toggle("hidden");
-        };
+        const btnCarritoDesktop = document.getElementById("btnCarritoDesktop");
+        const dropdownDesktop = document.getElementById("dropdownCarritoDesktop");
 
-        document.addEventListener("click", () => dropdown.classList.add("hidden"));
+        const btnCarritoMobile = document.getElementById("btnCarritoMobile");
+        const dropdownMobile = document.getElementById("dropdownCarritoMobile");
+
+        menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.remove("hidden");
+        mobileMenu.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+        });
+
+        closeMenuBtn.addEventListener("click", function () {
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+        });
+
+        btnCarritoDesktop?.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dropdownDesktop.classList.toggle("hidden");
+        dropdownMobile.classList.add("hidden");
+        });
+
+        btnCarritoMobile?.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dropdownMobile.classList.toggle("hidden");
+        dropdownDesktop.classList.add("hidden");
+        });
+
+        dropdownDesktop?.addEventListener("click", function (e) {
+        e.stopPropagation();
+        });
+
+        dropdownMobile?.addEventListener("click", function (e) {
+        e.stopPropagation();
+        });
+
+        document.addEventListener("click", function () {
+        dropdownDesktop?.classList.add("hidden");
+        dropdownMobile?.classList.add("hidden");
+        });
+        });
     </script>
 
     <script>
-             async function eliminarAsiento(asientoId) {
-            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        async function eliminarAsiento(asientoId) {
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
 
-            const res = await fetch("/Carrito/Eliminar", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "RequestVerificationToken": token   
-                },
-                body: JSON.stringify({ asientoId })
-            });
+        const res = await fetch("/Carrito/Eliminar", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json",
+        "RequestVerificationToken": token
+        },
+        body: JSON.stringify({ asientoId })
+        });
 
-            if (!res.ok) {
-                Swal.fire("Error", "No se pudo eliminar el asiento", "error");
-                return;
-            }
+        if (!res.ok) {
+        Swal.fire("Error", "No se pudo eliminar el asiento", "error");
+        return;
+        }
 
-            const data = await res.json();
+        const data = await res.json();
 
-            // Actualizar total y cantidad en la vista
-            document.getElementById("totalCarrito").textContent = data.total.toLocaleString();
-            document.getElementById("listaCarrito").querySelector(`li[data-id='${asientoId}']`)?.remove();
+        document.getElementById("totalCarritoDesktop").textContent = data.total.toLocaleString();
+        document.getElementById("totalCarritoMobile").textContent = data.total.toLocaleString();
+
+        document.querySelectorAll(`li[data-id='${asientoId}']`).forEach(li => li.remove());
+
+        ["listaCarritoDesktop", "listaCarritoMobile"].forEach(id => {
+        const lista = document.getElementById(id);
+        if (lista && lista.children.length === 0) {
+        lista.innerHTML = `<li class="text-center text-slate-400 text-xs">Carrito vacío</li>`;
+        }
+        });
         }
     </script>
 

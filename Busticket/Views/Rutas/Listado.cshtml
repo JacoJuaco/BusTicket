@@ -18,70 +18,145 @@
 
     <style>
         @@keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
+        from {
+        opacity: 0;
+        transform: translateY(20px);
+        }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        to {
+        opacity: 1;
+        transform: translateY(0);
+        }
         }
 
         .fade-up {
-            animation: fadeUp .6s ease-out forwards;
+        animation: fadeUp .6s ease-out forwards;
         }
     </style>
 </head>
 
-<body class="bg-[#f7f8fa] text-gray-800">
+<body class="bg-[#f7f8fa] text-gray-800 overflow-x-hidden">
 
     <!-- ================= HEADER ================= -->
     <header class="absolute top-0 inset-x-0 z-50">
-        <div class="max-w-7xl mx-auto px-10 py-6 flex items-center justify-between text-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5 flex items-center justify-between text-black">
 
-            <div class="flex items-center gap-6">
+            <!-- IZQUIERDA -->
+            <div class="flex items-center gap-3 sm:gap-6 min-w-0">
                 @if (Context.Request.Path != "/Home/Index")
                 {
                     <button onclick="history.back()"
-                            class="flex items-center gap-2 text-sm uppercase opacity-80 hover:opacity-100">
-                        ← Volver
+                            class="flex items-center gap-2 text-[11px] sm:text-sm tracking-widest uppercase opacity-80 hover:opacity-100 transition group whitespace-nowrap">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:-translate-x-1 transition duration-300"
+                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M15 19l-7-7 7-7" />
+                        </svg>
+
+                        <span>Volver</span>
                     </button>
                 }
 
-                <a href="/Home/Index" class="text-2xl uppercase font-semibold">
+                <a href="/Home/Index"
+                       class="text-xl sm:text-2xl tracking-widest uppercase font-semibold truncate">
                     Busticket
                 </a>
             </div>
 
-            <div class="flex gap-6 text-sm uppercase items-center">
-                <a href="/Ayuda">Ayuda</a>
+            <!-- DESKTOP -->
+            <div class="hidden md:flex gap-6 lg:gap-10 text-sm tracking-widest uppercase items-center">
+                <a href="/Ayuda"
+                       class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                    Ayuda
+                </a>
 
                 @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
-                    <a href="/Perfil">👤</a>
+                    <a href="/Perfil"
+                           title="Mi cuenta"
+                           class="flex items-center justify-center w-10 h-10 rounded-full border border-black hover:bg-black hover:text-white transition">
+                        👤
+                    </a>
 
-                    <form asp-controller="Auth" asp-action="Logout" method="post">
-                        <button type="submit">Salir</button>
+                    <form asp-controller="Auth" asp-action="Logout" method="post" class="inline">
+                        <button type="submit"
+                                class="relative whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                            Cerrar sesión
+                        </button>
                     </form>
                 }
                 else
                 {
-                    <a href="/Auth/Login">Login</a>
+                    <a href="/Auth/Login"
+                           class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                        Iniciar sesión
+                    </a>
                 }
+            </div>
+
+            
+            <!-- BOTONES MOBILE -->
+            <div class="md:hidden flex items-center gap-3 z-50">
+
+                <button onclick="toggleFilters()"
+                        class="bg-black text-white px-4 py-2 rounded-full text-[11px] uppercase tracking-widest">
+                    Filtros
+                </button>
+
+                <button id="menuBtn"
+                        class="text-3xl leading-none">
+                    ☰
+                </button>
+
             </div>
         </div>
     </header>
 
+    <!-- ================= MENÚ MOBILE ================= -->
+    <div id="mobileMenu"
+         class="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999]
+        hidden flex-col items-center justify-center gap-10 md:hidden">
+
+        <!-- BOTÓN CERRAR -->
+        <button id="closeMenuBtn"
+                class="absolute top-6 right-6 text-white text-4xl leading-none">
+            ✕
+        </button>
+
+        <a href="/Ayuda"
+               style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+            Ayuda
+        </a>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a href="/Perfil"
+                   style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+                Perfil
+            </a>
+
+            <form asp-controller="Auth" asp-action="Logout" method="post">
+                <button type="submit"
+                        style="color:white !important; background:transparent !important; border:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer;">
+                    Cerrar sesión
+                </button>
+            </form>
+        }
+        else
+        {
+            <a href="/Auth/Login"
+                   style="color:white !important; text-decoration:none !important; font-size:1.25rem; letter-spacing:0.18em; text-transform:uppercase;">
+                Iniciar sesión
+            </a>
+        }
+    </div>
+
     <!-- ================= MAIN ================= -->
     <main class="max-w-7xl mx-auto px-4 pt-20 pb-12">
 
-        <!-- BOTÓN MOBILE -->
-        <button onclick="toggleFilters()"
-                class="lg:hidden fixed top-5 left-5 z-50 bg-black text-white p-3 rounded-full">
-            ☰
-        </button>
+       
 
         <!-- ================= MOBILE ================= -->
         <div class="lg:hidden flex flex-col gap-6">
@@ -89,7 +164,7 @@
             <!-- FILTROS -->
             <aside id="filtersPanel"
                    class="fixed top-0 left-0 h-full w-72 bg-white z-40
-               transform -translate-x-full transition duration-300 p-4">
+                transform -translate-x-full transition duration-300 p-4">
 
                 <h2 class="mb-4 font-bold">Filtros</h2>
 
@@ -124,8 +199,8 @@
                      onclick="location.href='/Rutas/Info/@ruta.RutaId'">
 
                     <img src="@(string.IsNullOrEmpty(ruta.ImagenUrl)
-                                             ? $"https://picsum.photos/seed/{ruta.RutaId}/300/200"
-                                             : ruta.ImagenUrl)"
+                                                                                          ? $"https://picsum.photos/seed/{ruta.RutaId}/300/200"
+                                                                                          : ruta.ImagenUrl)"
                          class="w-full h-40 object-cover rounded mb-2" />
 
                     <p class="font-bold">
@@ -177,7 +252,7 @@
                 </div>
             </aside>
 
-            <!-- RUTAS (TU DISEÑO ORIGINAL) -->
+            <!-- RUTAS -->
             <section class="fade-up">
 
                 <div class="flex flex-col gap-6 max-h-[70vh] overflow-y-auto">
@@ -191,8 +266,8 @@
                             <div class="flex gap-4 items-center">
 
                                 <img src="@(string.IsNullOrEmpty(ruta.ImagenUrl)
-                                                                     ? $"https://picsum.photos/seed/{ruta.RutaId}/300/200"
-                                                                     : ruta.ImagenUrl)"
+                                     ? $"https://picsum.photos/seed/{ruta.RutaId}/300/200"
+                                     : ruta.ImagenUrl)"
                                      class="w-28 h-20 rounded-xl object-cover" />
 
                                 <div class="flex-grow">
@@ -228,14 +303,32 @@
     <!-- ================= JS ================= -->
     <script>
         function toggleFilters() {
-            document.getElementById("filtersPanel")
-                .classList.toggle("-translate-x-full");
+        document.getElementById("filtersPanel")
+        .classList.toggle("-translate-x-full");
         }
+
+        document.addEventListener("DOMContentLoaded", function () {
+        const menuBtn = document.getElementById("menuBtn");
+        const closeMenuBtn = document.getElementById("closeMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.remove("hidden");
+        mobileMenu.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+        });
+
+        closeMenuBtn.addEventListener("click", function () {
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+        });
 
         var map = L.map('map').setView([4.6, -74.1], 6);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png')
-            .addTo(map);
+        .addTo(map);
+        });
     </script>
 
 </body>
