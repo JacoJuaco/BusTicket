@@ -1,8 +1,9 @@
 ﻿@model Busticket.Models.PerfilViewModel
 @{
     Layout = null;
+    <partial name="_DarkModeScript" />
 }
-
+<script src="https://cdn.tailwindcss.com"></script>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,247 +12,499 @@
     <title>@ViewData["Title"]</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="~/css/ModeDark.css" rel="stylesheet">
 
-    <style>
-        * {
+        <style>
+            * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Inter', sans-serif;
-        }
+            }
 
-        body {
-            background: #f4f6f8;
-        }
+            body {
+            background: var(--bg-body);
+            color: var(--text-titulo);
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            }
 
-        .perfil {
+            .perfil {
             display: flex;
             justify-content: center;
             align-items: stretch;
             min-height: 100vh;
-        }
+            padding-top: 90px;
+            }
 
-        .panel {
+            .panel {
             display: flex;
             width: 100%;
-            background: white;
-        }
-              
-        .contenido {
+            background: var(--bg-panel);
+            transition: background 0.3s ease;
+            border-radius: 0;
+            overflow: hidden;
+            }
+
+            .contenido {
             width: 60%;
             padding: 50px 70px;
-        }
+            }
 
-        .foto-panel {
+            .foto-panel {
             width: 40%;
-            background: #e9eef3;
+            background: var(--bg-foto-panel);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 18px;
-        }
+            transition: background 0.3s ease;
+            padding: 30px 20px;
+            }
 
-        .logo {
+            .logo {
             font-weight: 800;
             font-size: 26px;
-            color: #1d3557;
+            color: var(--text-main);
             margin-bottom: 20px;
-        }
+            }
 
-        .titulo {
+            .titulo {
             font-size: 30px;
             font-weight: 700;
             margin-bottom: 25px;
-        }
+            color: var(--text-titulo);
+            }
 
-        .card {
-            background: #f7f9fb;
-            border-radius: 10px;
+            .card {
+            background: var(--bg-card);
+            border-radius: 16px;
             padding: 20px;
             margin-bottom: 18px;
-        }
+            transition: background 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            }
 
-        .card-historial {
-            max-height: 300px;
+            .card h3 {
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            }
+
+            .card-historial {
+            max-height: 320px;
             overflow-y: auto;
             padding-right: 10px;
-        }
+            }
 
-        .info {
+            .info {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-        }
+            }
 
-        .dato {
-            background: white;
-            padding: 10px 12px;
-            border-radius: 6px;
+            .dato {
+            background: var(--bg-dato);
+            padding: 14px 14px;
+            border-radius: 10px;
             font-size: 14px;
-        }
+            transition: background 0.3s ease;
+            word-break: break-word;
+            }
 
-        .label {
+            .label {
             font-size: 12px;
-            color: #888;
-        }
+            color: var(--text-label);
+            margin-bottom: 4px;
+            }
 
-        .valor {
+            .valor {
             font-weight: 600;
-        }
+            color: var(--text-titulo);
+            font-size: 15px;
+            }
 
-        .historial-item {
-            background: white;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 8px;
+            .historial-item {
+            background: var(--bg-dato);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
-        }
+            gap: 12px;
+            transition: background 0.3s ease;
+            flex-wrap: wrap;
+            }
 
-        .btn {
+            .btn {
             margin-top: 10px;
             background: #1d3557;
             color: white;
             border: none;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 12px 18px;
+            border-radius: 999px;
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
-        }
+            text-align: center;
+            font-size: 14px;
+            transition: 0.3s ease;
+            }
 
-        .foto {
+            .btn:hover {
+            transform: translateY(-2px);
+            }
+
+            /* Switch */
+            .theme-switch-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            }
+
+            .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 22px;
+            }
+
+            .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            }
+
+            .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+            }
+
+            .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            }
+
+            input:checked + .slider {
+            background-color: #457b9d;
+            }
+
+            input:checked + .slider:before {
+            transform: translateX(24px);
+            }
+
+            #theme-text {
+            font-size: 14px;
+            font-weight: 500;
+            }
+
+            .foto {
             width: 180px;
             height: 180px;
             border-radius: 50%;
             overflow: hidden;
-        }
+            border: 4px solid var(--text-main);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+            }
 
             .foto img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             }
 
-        input[type=file] {
+            input[type=file] {
             display: none;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @@media (max-width: 1024px) {
-
-            .card-historial {
-                max-height: 400px;
-            }
-            .panel {
-                flex-direction: column;
             }
 
+            /* ================= RESPONSIVE ================= */
+
+            @@media (max-width: 1200px) {
             .contenido {
-                width: 100%;
-                padding: 30px 20px;
+            padding: 40px 40px;
+            }
+            }
+
+            @@media (max-width: 1024px) {
+            .panel {
+            flex-direction: column-reverse;
+            border-radius: 0;
+            }
+
+            .contenido,
+            .foto-panel {
+            width: 100%;
+            padding: 30px 20px;
             }
 
             .foto-panel {
-                width: 100%;
-                padding: 30px 20px;
-                order: 0; 
+            padding-top: 35px;
+            padding-bottom: 35px;
             }
 
             .info {
-                grid-template-columns: 1fr;
+            grid-template-columns: 1fr;
+            }
+
+            .titulo {
+            font-size: 28px;
+            text-align: center;
+            }
+            }
+
+            @@media (max-width: 768px) {
+            .perfil {
+            padding-top: 85px;
+            }
+
+            .contenido {
+            padding: 25px 16px;
+            }
+
+            .foto-panel {
+            padding: 30px 16px;
+            }
+
+            .titulo {
+            font-size: 24px;
+            margin-bottom: 20px;
+            }
+
+            .card {
+            padding: 16px;
+            border-radius: 14px;
+            }
+
+            .card h3 {
+            font-size: 16px;
             }
 
             .historial-item {
-                flex-direction: column;
-                gap: 4px;
+            flex-direction: column;
+            align-items: flex-start;
             }
-        }
 
-    </style>
-</head>
+            .foto {
+            width: 150px;
+            height: 150px;
+            }
+            }
 
-<body>
+            @@media (max-width: 480px) {
+            .titulo {
+            font-size: 22px;
+            }
 
-    <div class="perfil">
+            .dato {
+            padding: 12px;
+            }
 
-        <div class="panel">
+            .valor {
+            font-size: 14px;
+            }
 
-            <div class="contenido">
-                <div class="logo">Busticket</div>
-                <div class="titulo">Mi Perfil</div>
+            .btn {
+            width: 100%;
+            }
 
-                <div class="card">
-                    <h3>Información personal</h3>
-                    <div class="info">
+            .foto {
+            width: 130px;
+            height: 130px;
+            }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- HEADER -->
+        <header class="absolute top-0 inset-x-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5 flex items-center justify-between text-black">
 
-                        <div class="dato">
-                            <div class="label">Nombre</div>
-                            <div class="valor">@Model.Nombre</div>
+                <!-- IZQUIERDA -->
+                <div class="flex items-center gap-3 sm:gap-6 min-w-0">
+                    @if (Context.Request.Path != "/Home/Index")
+                    {
+                        <button onclick="history.back()"
+                                class="flex items-center gap-2 text-[11px] sm:text-sm tracking-widest uppercase opacity-80 hover:opacity-100 transition group whitespace-nowrap">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:-translate-x-1 transition duration-300"
+                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M15 19l-7-7 7-7" />
+                            </svg>
+
+                            <span>Volver</span>
+                        </button>
+                    }
+
+                    <a href="/Home/Index"
+                           class="text-xl sm:text-2xl tracking-widest uppercase font-semibold truncate">
+                        Busticket
+                    </a>
+                </div>
+
+                <!-- DERECHA -->
+                <div class="hidden md:flex gap-6 lg:gap-10 text-sm tracking-widest uppercase items-center">
+
+                    <a href="/Ayuda"
+                           class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                        Ayuda
+                    </a>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <a href="/Perfil"
+                               title="Mi cuenta"
+                               class="flex items-center justify-center w-10 h-10 rounded-full border border-black hover:bg-black hover:text-white transition">
+                            👤
+                        </a>
+
+                        <form asp-controller="Auth"
+                              asp-action="Logout"
+                              method="post"
+                              class="inline">
+                            <button type="submit"
+                                    class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a href="/Auth/Login"
+                               class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                            Iniciar sesión
+                        </a>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a href="/Admin/Index"
+                               class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                            Admin
+                        </a>
+                    }
+
+                    @if (User.IsInRole("Empresa"))
+                    {
+                        <a href="/Empresa/Dashboard"
+                               class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">
+                            Empresa
+                        </a>
+                    }
+                </div>
+            </div>
+        </header>
+
+        <script>
+            if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        </script>
+
+        <div class="perfil">
+            <div class="panel">
+                <div class="contenido">
+                    <div class="titulo">Mi Perfil</div>
+
+                    <div class="card">
+                        <h3>Información personal</h3>
+                        <div class="info">
+                            <div class="dato">
+                                <div class="label">Nombre</div>
+                                <div class="valor">@Model.Nombre</div>
+                            </div>
+                            <div class="dato">
+                                <div class="label">Correo</div>
+                                <div class="valor">@Model.Correo</div>
+                            </div>
+                            <div class="dato">
+                                <div class="label">Teléfono</div>
+                                <div class="valor">@Model.Telefono</div>
+                            </div>
                         </div>
+                    </div>
 
-                        <div class="dato">
-                            <div class="label">Correo</div>
-                            <div class="valor">@Model.Correo</div>
+                    <div class="card card-historial">
+                        <h3>Historial de viajes</h3>
+                        @foreach (var viaje in Model.HistorialViajes)
+                        {
+                            <div class="historial-item">
+                                <span>@viaje.Origen → @viaje.Destino</span>
+                                <span>@viaje.Fecha.ToString("dd MMM yyyy")</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="card">
+                        <div class="theme-switch-container">
+                            <label class="switch">
+                                <input type="checkbox" id="checkboxTheme">
+                                <span class="slider"></span>
+                            </label>
+                            <span id="theme-text">Activar Modo Oscuro</span>
                         </div>
-
-                        <div class="dato">
-                            <div class="label">Teléfono</div>
-                            <div class="valor">@Model.Telefono</div>
-                        </div>
-
                     </div>
                 </div>
 
-                <div class="card card-historial">
-                    <h3>Historial de viajes</h3>
-
-                    @foreach (var viaje in Model.HistorialViajes)
-                    {
-                        <div class="historial-item">
-                            <span>@viaje.Origen → @viaje.Destino</span>
-                            <span>@viaje.Fecha.ToString("dd MMM yyyy")</span>
-                        </div>
-                    }
-                </div>
-
-                <div class="card">
-                    <a href="https://caprendizaje.sena.edu.co/sgva/SGVA_Diseno/pag/login.aspx"
-                       target="_blank"
-                       class="btn">Cambiar contraseña</a>
+                <div class="foto-panel">
+                    <div class="foto">
+                        <img id="preview" src="https://res.cloudinary.com/dbt58u6ag/image/upload/v1771867385/basic_e5v9wv.png" />
+                    </div>
+                    <label class="btn">
+                        Cambiar foto
+                        <input type="file" id="inputFoto" accept="image/*" />
+                    </label>
                 </div>
             </div>
-
-            <div class="foto-panel">
-                <div class="foto">
-                    <img id="preview"
-                         src="https://res.cloudinary.com/dbt58u6ag/image/upload/v1771867385/basic_e5v9wv.png" />
-                </div>
-
-                <label class="btn">
-                    Cambiar foto
-                    <input type="file" id="inputFoto" accept="image/*" />
-                </label>
-            </div>
-
         </div>
 
-    </div>
+        <script>
+            const checkboxTheme = document.getElementById('checkboxTheme');
+            const themeText = document.getElementById('theme-text');
+            const inputFoto = document.getElementById('inputFoto');
+            const preview = document.getElementById('preview');
 
-    <script>
-        const inputFoto = document.getElementById('inputFoto');
-        const preview = document.getElementById('preview');
+            function actualizarInterfaz() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            checkboxTheme.checked = isDark;
+            themeText.innerText = isDark ? "Activar Modo Claro" : "Activar Modo Oscuro";
+            }
 
-        inputFoto.addEventListener('change', function () {
+            actualizarInterfaz();
+
+            checkboxTheme.addEventListener('change', () => {
+            const newTheme = checkboxTheme.checked ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            actualizarInterfaz();
+            });
+
+            inputFoto.addEventListener('change', function () {
             const file = this.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = e => preview.src = e.target.result;
-                reader.readAsDataURL(file);
+            const reader = new FileReader();
+            reader.onload = e => preview.src = e.target.result;
+            reader.readAsDataURL(file);
             }
-        });
-    </script>
-
-</body>
+            });
+        </script>
+    </body>
 </html>
